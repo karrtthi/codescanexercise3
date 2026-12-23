@@ -14,12 +14,21 @@ jobs:
       actions: read
       contents: read
 
+    # 1. Add the strategy matrix here
+    strategy:
+      fail-fast: false
+      matrix:
+        language: ['javascript', 'python'] # Feel free to swap with your preferred languages
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v2
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v1
+        # 2. Reference the matrix language here
+        with:
+          languages: ${{ matrix.language }}
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v1
